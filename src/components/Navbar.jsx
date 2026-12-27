@@ -1,83 +1,68 @@
-import HamburgerButton from "./HamburgerButton";
-import Button from "./Button";
-import logo from "../assets/logo.png";
 import { useState } from "react";
+import { Search, UserRound, ShoppingBag, Menu, X } from "lucide-react";
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = ["New Arrivals", "Women", "Men", "Collections", "Sale","Contact"];
 
   return (
-    <nav className="w-full bg-white border-b border-gray-100">
-      <div className="max-w-7xl mx-auto pr-2 flex items-center justify-between">
-        {/* Logo */}
-        <div>
-          <img src={logo} alt="AUREN Logo" className="h-14 cursor-pointer" />
-        </div>
+    <header className="bg-[#F7F3EC] border-b border-[#e5dfd3]">
+      <div className="max-w-[1500px] mx-auto px-6">
+        <nav className="h-20 flex items-center justify-between">
+          {/* Mobile Menu Button */}
+          <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden">
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
 
-        {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-8">
-          <a href="#home" className="text-gray-700 hover:text-black transition">
-            Home
-          </a>
-
-          <a
-            href="#features"
-            className="text-gray-700 hover:text-black transition"
-          >
-            Features
-          </a>
-
-          <a
-            href="#roadmap"
-            className="text-gray-700 hover:text-black transition"
-          >
-            Roadmap
-          </a>
-
-          <a
-            href="#about"
-            className="text-gray-700 hover:text-black transition"
-          >
-            About
-          </a>
-        </div>
-
-        {/* Buttons */}
-        <div className="flex items-center gap-3">
-          <Button text="Login" variant="secondary" />
-          <Button text="Get Started" variant="primary" />
-
-          <div className="md:hidden">
-            <HamburgerButton
-              isOpen={isMenuOpen}
-              onToggle={() => setIsMenuOpen((prev) => !prev)}
+          {/* Logo */}
+          <a href="/" className="flex items-center">
+            <img
+              src="/logowithtagline.webp"
+              alt="LORÉZAN"
+              className="w-36 h-20 object-contain"
             />
+          </a>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-9">
+            {navLinks.map((link) => (
+              <a
+                key={link}
+                href="#"
+                className="text-xs tracking-[0.22em] uppercase hover:text-[#A18B6B] transition"
+              >
+                {link}
+              </a>
+            ))}
           </div>
-        </div>
+
+          {/* Action Icons */}
+          <div className="flex items-center gap-5">
+            <Search size={19} strokeWidth={1.5} />
+            <UserRound size={19} strokeWidth={1.5} />
+            <ShoppingBag size={19} strokeWidth={1.5} />
+          </div>
+        </nav>
+
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="lg:hidden py-5 border-t border-[#e5dfd3]">
+            {navLinks.map((link) => (
+              <a
+                key={link}
+                href="#"
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 text-sm tracking-widest uppercase"
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden px-6 pb-4">
-          <a href="#home" className="block py-2 text-gray-700">
-            Home
-          </a>
-
-          <a href="#features" className="block py-2 text-gray-700">
-            Features
-          </a>
-
-          <a href="#roadmap" className="block py-2 text-gray-700">
-            Roadmap
-          </a>
-
-          <a href="#about" className="block py-2 text-gray-700">
-            About
-          </a>
-        </div>
-      )}
-    </nav>
+    </header>
   );
-};
+}
 
 export default Navbar;
